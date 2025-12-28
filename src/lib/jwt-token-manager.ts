@@ -6,6 +6,11 @@ interface IGenerateTokenPayload {
   expiresIn?: jwt.SignOptions["expiresIn"];
 }
 
+export interface ITokenDecoded {
+  id: string;
+  email: string;
+}
+
 export const generateToken = ({
   payload,
   expiresIn = "1h",
@@ -15,7 +20,7 @@ export const generateToken = ({
 
 export const verifyToken = (token: string) => {
   try {
-    const decoded = jwt.verify(token, JWT_SECRET);
+    const decoded = jwt.verify(token, JWT_SECRET) as ITokenDecoded;
     return decoded;
   } catch (error) {
     throw new Error("Invalid token");

@@ -1,10 +1,7 @@
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
 import User, { IUser } from "../models/user";
-import { JWT_SECRET } from "../config/env";
 import { hashPassword, comparePassword } from "../lib/password-hasher";
-import { verify } from "node:crypto";
-import { generateToken, verifyToken } from "../lib/jwt-token-manager";
+import { generateToken } from "../lib/jwt-token-manager";
 
 export const registerUser = async ({ email, password, username }: IUser) => {
   // Check if user already exists
@@ -44,17 +41,6 @@ export const loginUser = async ({ email, password }: Partial<IUser>) => {
   // Generate JWT token
   const token = generateToken({ payload: { id: user._id, email: user.email } });
   return { user, token };
-};
-
-export const verifyUserToken = (token: string) => {
-  try {
-    const decoded = verifyToken(token);
-    return decoded;
-  } catch (error) {
-    throw new Error(
-      "[Error]: An error occured in token verification" + error.message
-    );
-  }
 };
 
 export const changeUserPassword = async (

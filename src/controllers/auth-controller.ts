@@ -21,8 +21,8 @@ export const register = async (req: Request, res: Response) => {
 export const login = async (req: Request, res: Response) => {
   const { email, password }: Partial<IUser> = req.body;
   try {
-    const { user, token } = await loginUser({ email, password });
-    res.status(200).json({ message: "Login successful", user, token });
+    const { token } = await loginUser({ email, password });
+    res.status(200).json({ message: "Login successful", token });
   } catch (error) {
     res.status(400).json({ error: (error as Error).message });
   }

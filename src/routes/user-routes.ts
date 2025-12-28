@@ -1,6 +1,6 @@
 import { Router } from "express";
 import {
-  getAllUsers,
+  getUsers,
   getUser,
   updateUser,
   deleteUser,
@@ -9,7 +9,7 @@ import {
 const router = Router();
 
 // Example route to get all users
-router.route("/").get(getAllUsers);
+router.route("/").get(getUsers);
 
 // Example route to get a specific user by ID
 router.route("/:id").get(getUser).put(updateUser).delete(deleteUser);

@@ -1,25 +1,50 @@
 import { Request, Response } from "express";
+import {
+  deleteUserById,
+  getAllUsers,
+  getUserById,
+  updateUserById,
+} from "../services/user-service";
 
-export const getAllUsers = (req: Request, res: Response): void => {
+export const getUsers = async (req: Request, res: Response): Promise<void> => {
   // Logic to get all users
-  res.send("Get all users");
+  const users = await getAllUsers();
+  res.json(users);
 };
 
-export const getUser = (req: Request, res: Response): void => {
+export const getUser = async (req: Request, res: Response): Promise<void> => {
   const userId = req.params.id;
-  // Logic to get a user by ID
-  res.send(`Get user with ID: ${userId}`);
+  const user = await getUserById(userId);
+  if (user) {
+    res.json(user);
+  } else {
+    res.status(404).send("User not found");
+  }
 };
 
-export const updateUser = (req: Request, res: Response): void => {
+export const updateUser = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   const userId = req.params.id;
-  const updatedUser = req.body;
-  // Logic to update a user by ID
-  res.send(`Update user with ID: ${userId}`);
+  const updateData = req.body;
+  const updatedUser = await updateUserById(userId, updateData);
+  if (updatedUser) {
+    res.json(updatedUser);
+  } else {
+    res.status(404).send("User not found");
+  }
 };
 
-export const deleteUser = (req: Request, res: Response): void => {
+export const deleteUser = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   const userId = req.params.id;
-  // Logic to delete a user by ID
-  res.send(`Delete user with ID: ${userId}`);
+  const deletedUser = await deleteUserById(userId);
+  if (deletedUser) {
+    res.json(deletedUser);
+  } else {
+    res.status(404).send("User not found");
+  }
 };

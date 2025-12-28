@@ -1,15 +1,16 @@
 import mongoose from "mongoose";
 
-export interface ITodo extends mongoose.Document {
+export interface ITodo {
   title: string;
   description?: string;
   completed: boolean;
   dueDate?: Date;
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
+  userId: string;
 }
 
-const todoSchema = new mongoose.Schema(
+const todoSchema = new mongoose.Schema<ITodo>(
   {
     title: {
       type: String,
@@ -26,6 +27,19 @@ const todoSchema = new mongoose.Schema(
     dueDate: {
       type: Date,
       required: false,
+    },
+    createdAt: {
+      type: Date,
+      default: Date.now,
+    },
+    updatedAt: {
+      type: Date,
+      default: Date.now,
+    },
+    userId: {
+      type: String,
+      ref: "User",
+      required: true,
     },
   },
   {

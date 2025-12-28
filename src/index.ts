@@ -10,6 +10,7 @@ import connectDB from "./config/connect-db";
 
 // importing environment variables
 import { PORT, MONGODB_URI } from "./config/env";
+import { authMiddleware } from "./middlewares/auth-middleware";
 
 // setting up express app
 const app: Express = express();
@@ -18,8 +19,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/v1/auth", authRoutes);
-app.use("/api/v1/users", userRoutes);
-app.use("/api/v1/todos", todoRoutes);
+app.use("/api/v1/users", authMiddleware, userRoutes);
+app.use("/api/v1/todos", authMiddleware, todoRoutes);
 
 // default route
 app.get("/", (req: Request, res: Response) => {

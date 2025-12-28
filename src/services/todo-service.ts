@@ -1,22 +1,72 @@
 import Todo, { ITodo } from "../models/todo";
 
-export const createTodo = async (data: ITodo) => {
-  const todo = await Todo.create(data);
-  return todo;
+export const createTodo = async (data: ITodo): Promise<ITodo> => {
+  try {
+    const todo = await Todo.create(data);
+    return todo;
+  } catch (error) {
+    throw new Error("Error creating todo");
+  }
 };
 
-export const getTodos = async () => {
-  return await Todo.find();
+export const getAllTodos = async ({
+  userId,
+}: {
+  userId: string;
+}): Promise<ITodo[]> => {
+  try {
+    const todos = await Todo.find({ userId });
+    return todos;
+  } catch (error) {
+    throw new Error("Error fetching todos");
+  }
 };
 
-export const getTodoById = async (id: string) => {
-  return await Todo.findById(id);
+export const getTodoById = async ({
+  userId,
+  id,
+}: {
+  userId: string;
+  id: string;
+}): Promise<ITodo | null> => {
+  try {
+    const todo = await Todo.findOne({ _id: id, userId });
+    return todo;
+  } catch (error) {
+    throw new Error("Error fetching todo");
+  }
 };
 
-export const updateTodo = async (id: string, data: Partial<ITodo>) => {
-  return await Todo.findByIdAndUpdate(id, data, { new: true });
+export const updateTodoById = async ({
+  userId,
+  id,
+  data,
+}: {
+  userId: string;
+  id: string;
+  data: Partial<ITodo>;
+}) => {
+  try {
+    const todo = await Todo.findOneAndUpdate({ _id: id, userId }, data, {
+      new: true,
+    });
+    return todo;
+  } catch (error) {
+    throw new Error("Error updating todo");
+  }
 };
 
-export const deleteTodo = async (id: string) => {
-  return await Todo.findByIdAndDelete(id);
+export const deleteTodoById = async ({
+  userId,
+  id,
+}: {
+  userId: string;
+  id: string;
+}) => {
+  try {
+    const todo = await Todo.findOneAndDelete({ _id: id, userId });
+    return todo;
+  } catch (error) {
+    throw new Error("Error deleting todo");
+  }
 };
